@@ -17,6 +17,8 @@ via `@fontsource` so there is no network request and no layout shift.
 ## Getting started
 
 ```bash
+git clone https://github.com/thedirtyastro/analystpath.git
+cd analystpath
 npm install
 npm run dev        # http://localhost:3000
 ```
@@ -30,7 +32,8 @@ npm run build:portable   # out/ -> dist/, renames _next so it works on hosts
 ```
 
 The app is a fully static export - no server, no database, no API keys. Drop `out/` (or `dist/`)
-on any static host: GitHub Pages, Netlify, Vercel, S3, a folder behind nginx.
+on any static host: GitHub Pages, Netlify, Vercel, S3, a folder behind nginx. To preview the build locally,
+serve the folder with `npx serve out`; `npm start` doesn't work with a static export.
 
 ---
 
@@ -119,8 +122,11 @@ components/
   CountUp.jsx          animated numbers
   Ring.jsx             progress ring
   exercises/           Quiz, Build, Order, Fill, Match
-  views/               PathView, LessonView, DrillsView, InterviewView,
-                       ProjectsView, PlanView, ProgressView, LibraryView
+  DeepDive.jsx         the long-form explainer under each lesson
+  views/               TodayView, PathView, TopicsView, LessonView, LabsView,
+                       PracticeView, FlashcardsView, QuizView,
+                       DrillsView, ProjectsView, InterviewView, PlanView,
+                       ProgressView, LibraryView
 lib/
   sample-data.js       the shared 8-row dataset every lab computes on
   content/             phase1-4.js (the course), deepdives.js (44 explainers),
